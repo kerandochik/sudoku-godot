@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://bgu14i5jh1ijw"
+path="res://.godot/imported/02 BGM #02.mp3-90b561a4f6efa19b4dc16769941b79cc.mp3str"
+
+[deps]
+
+source_file="res://music/02 BGM #02.mp3"
+dest_files=["res://.godot/imported/02 BGM #02.mp3-90b561a4f6efa19b4dc16769941b79cc.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

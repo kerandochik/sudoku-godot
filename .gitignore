@@ -1,0 +1,25 @@
+# Godot
+.godot/
+/.godot/
+
+# Android generated build template / outputs
+android/build/
+android/.build_version
+android/.gradle/
+
+# Generated plugin build
+android/ads/build/
+
+# Release artifacts and secrets
+builds/
+release/
+*.keystore
+keystore-credentials.txt
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Local ad placement IDs
+android/ads/placements.properties

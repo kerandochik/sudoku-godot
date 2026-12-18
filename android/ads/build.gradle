@@ -1,0 +1,37 @@
+plugins { id 'com.android.library' }
+
+// Рекламные блоки: если рядом лежит placements.properties с реальными ID,
+// сборка становится живой (live), иначе используются демо-блоки Яндекса.
+def placements = new Properties()
+def placementsFile = file('placements.properties')
+def live = placementsFile.exists()
+if (live) {
+    placementsFile.withInputStream { placements.load(it) }
+    if (!(placements.rewarded ==~ /R-M-\d+-\d+/) || !(placements.interstitial ==~ /R-M-\d+-\d+/) || !(placements.banner ==~ /R-M-\d+-\d+/))
+        throw new GradleException('placements.properties must define rewarded, interstitial and banner unit ids like R-M-123456-1')
+}
+def cfg = { String v -> '"' + v + '"' }
+
+android {
+    buildFeatures { buildConfig = true }
+    namespace 'org.lumenworkshop.sudokuads'
+    compileSdk 36
+    defaultConfig {
+        minSdk 24
+        buildConfigField 'String', 'AD_MODE', cfg(live ? 'live' : 'official_test')
+        buildConfigField 'String', 'REWARDED_UNIT', cfg(live ? placements.rewarded : 'demo-rewarded-yandex')
+        buildConfigField 'String', 'INTERSTITIAL_UNIT', cfg(live ? placements.interstitial : 'demo-interstitial-yandex')
+        buildConfigField 'String', 'BANNER_UNIT', cfg(live ? placements.banner : 'demo-banner-yandex')
+    }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}
+
+dependencies {
+    def releaseAar = file("${rootProject.projectDir}/libs/release/godot-lib.template_release.aar")
+    def debugAar = file("${rootProject.projectDir}/libs/debug/godot-lib.template_debug.aar")
+    compileOnly files(releaseAar.exists() ? releaseAar : debugAar)
+    implementation('com.yandex.android:mobileads:8.6.0')
+}
